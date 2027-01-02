@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
-use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
 use RectorLaravel\Rector\Class_\AddHasFactoryToModelsRector;
@@ -52,14 +50,6 @@ return RectorConfig::configure()
             __DIR__.'/app/Filament/Imports/*',
             __DIR__.'/app/Filament/Pages/*',
             __DIR__.'/packages/EmailIntegration/src/Filament/Pages/*',
-        ],
-        ArrayToFirstClassCallableRector::class => [
-            // class_exists has optional bool param that conflicts with Collection::first signature
-            __DIR__.'/app/Providers/AppServiceProvider.php',
-        ],
-        ArrowFunctionDelegatingCallToFirstClassCallableRector::class => [
-            // class_exists has optional bool param that conflicts with Collection::first signature
-            __DIR__.'/app/Providers/AppServiceProvider.php',
         ],
         // spatie/laravel-settings ships `repositories.database.table` as null, so the
         // key EXISTS and config()'s default argument is never reached. Rewriting the
